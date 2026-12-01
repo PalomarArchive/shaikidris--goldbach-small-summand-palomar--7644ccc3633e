@@ -3,4 +3,15 @@ public import Solution
 public import Lean.Util.CollectAxioms
 @[expose] public section
 
--- Axiom checks will be enabled as each Release-1 root is proved (`G1-T5`, `G1-T6`, `G1-T8`).
+#print axioms Goldbach.zeroDensityExponent_certifies_03701
+
+open Lean Elab Command in
+run_cmd do
+  for root in #[`Goldbach.zeroDensityExponent_certifies_03701] do
+    let declaration ← liftCoreM <| getConstInfo root
+    for used in declaration.type.getUsedConstants do
+      if used.toString.startsWith (root.toString ++ "._proof_") then
+        throwError m!"Generated index proof {used} in compared type {root}"
+    let deps ← liftCoreM root.transitivelyUsedConstants
+    if deps.contains `Lean.ofReduceBool then
+      throwError m!"Forbidden proof dependency Lean.ofReduceBool in {root}"

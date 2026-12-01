@@ -1,5 +1,6 @@
 module
 public import Goldbach.Definitions
+public import Goldbach.Certificate03701
 @[expose] public section
 
 /-!
@@ -55,7 +56,7 @@ theorem zeroDensityExponent_certifies_03701 :
       ∃ k_u k_d : ℕ, 1 ≤ k_u ∧ k_u ≤ 36 ∧ 1 ≤ k_d ∧ k_d ≤ 36 ∧
         u ≤ (k_u : ℝ) * (6 * ((97 : ℝ) / 100) - 4) * ν ∧
         d ≤ (k_d : ℝ) * (6 * ((97 : ℝ) / 100) - 4) * ν ∧
-        ((k_u + k_d : ℕ) : ℝ) * ν < 1) := by
-  sorry
+        ((k_u + k_d : ℕ) : ℝ) * ν < 1) :=
+  zeroDensityExponent_certifies_03701_proved
 
 end Goldbach
