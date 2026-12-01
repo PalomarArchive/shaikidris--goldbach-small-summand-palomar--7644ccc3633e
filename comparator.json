@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Goldbach.goldbachSmallSummand_asymptotic_of_windowAndU2",
+    "Goldbach.goldbachSmallSummand_of_pracharMeanSquare",
+    "Goldbach.zeroDensityExponent_certifies_03701"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
