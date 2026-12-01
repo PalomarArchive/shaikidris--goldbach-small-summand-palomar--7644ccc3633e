@@ -18,8 +18,8 @@ Scope: **Release 1 formalizes Theorem 1, the Prachar corollary, and the uncondit
 | Task | Status | Short comment |
 | --- | --- | --- |
 | `G1-T1` Scaffold `goldbach-small-summand-palomar` & freeze `Challenge.lean` | Completed | Built cleanly (`2,708` jobs, `Mathlib`-only imports, `0` definition holes, 3 Release-1 roots). |
-| `G1-T2` Formalize `G(N; h)`, primorial approximant `F_W(n)` & singular series `𝔖(n)` | Pending | Owner: `Goldbach/SingularSeries.lean`; prove `𝔖(2m) ≥ 2 C₂ > 0`. |
-| `G1-T3` Prove singular-series block convergence `‖F_W - 𝔖‖_I → 0` & `‖F_W‖_I² → C_W` | Pending | Owner: `Goldbach/SingularSeries.lean`. |
+| `G1-T2` Formalize `G(N; h)`, primorial approximant `F_W(n)` & singular series `𝔖(n)` | Completed | `Goldbach/SingularSeries.lean`: `twinPrimeConst > 0`, `goldbachConst > 0`, `singularSeries n ≥ 2 * twinPrimeConst > 0`, CRT factorization of `primorialApprox`. |
+| `G1-T3` Prove singular-series block convergence `‖F_W - 𝔖‖_I → 0` & `‖F_W‖_I² → C_W` | Completed | `Goldbach/SingularSeries.lean`: exact period mean-square `goldbachPartial w`, `tendsto_blockL2Sq_primorialApprox`, and `4^{ω(d)}` Euler-product tail `blockL2Sq_primorialApprox_sub_singularSeries_small`. |
 | `G1-T4` Port two-residue shifted prime-pair sieve & prove Appendix B `‖A * f‖_I` bound | Pending | Owner: `Goldbach/AppendixBSieve.lean`. |
 | `G1-T5` Assemble Theorem 1 (`E = o(Y)`, `M → C`) & representation asymptotic (`Root 1`) | Pending | Owner: `Goldbach/Theorem1Assembly.lean`. |
 | `G1-T6` Prove unit-interval discretization & prime-power removal from Prachar (`Root 2`) | Pending | Owner: `Goldbach/PracharReduction.lean`. |
