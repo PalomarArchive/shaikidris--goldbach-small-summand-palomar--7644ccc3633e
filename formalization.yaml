@@ -83,10 +83,22 @@ automation:
     axioms (propext, Classical.choice, Quot.sound), with zero native_decide and
     zero Lean.ofReduceBool.
 review:
-  status: Local macOS build, snapshot audit, and Colima Linux aarch64 Comparator + 6-kernel paranoid check in progress; hosted palomar-standard-v1 CI and independent human review pending.
+  status: Mac build, snapshot audit, and Colima Linux aarch64 Comparator + 6-kernel paranoid check passed on bb084bb; hosted palomar-standard-v1 CI and independent human review pending.
   notes: >-
     Strict Release-1 cone covering Theorem 1, Prachar GRH corollary, and the
-    unconditional 0.3701 zero-density exponent certificate only.
+    unconditional 0.3701 zero-density certificate only. On bb084bb, macOS and
+    Colima Linux aarch64 (profile palomar, Lean 4.35.0) builds passed with 0
+    sorry in Solution, 0 native_decide, 0 Lean.ofReduceBool, and standard axioms
+    {propext, Classical.choice, Quot.sound} only; audit_palomar_snapshot.py
+    passed with 0 errors (Challenge.lean: 223 lines / 11,042 bytes, 3/3
+    renderable docstrings). Bundled lake comparator --config=comparator.json
+    --paranoid (--inadvisably-no-sandbox over cached Linux packages) passed Lean
+    paranoid, lean4lean (72,824 decls; certTree03701_valid 7.4s), nanoda,
+    con-leche (72,827 decls --verified), con-ron (72,827 decls --verified), and
+    Lean default kernel ("Your solution is okay!"). Sandboxed bwrap replay,
+    hosted renderer-guard.yml / full-rehearsal.yml on GitHub Actions, and
+    independent human statement-fidelity review remain pending author
+    authorization to create/push the private repository.
   reviewers: []
 fidelity:
   divergences: >-
