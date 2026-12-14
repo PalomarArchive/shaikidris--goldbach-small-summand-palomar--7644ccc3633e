@@ -2,10 +2,15 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Goldbach.goldbachSmallSummand_asymptotic_of_windowAndU2",
-    "Goldbach.goldbachSmallSummand_of_pracharMeanSquare",
-    "Goldbach.zeroDensityExponent_certifies_03701"
+    "Goldbach.theorem_1_power_cutoff_asymptotic",
+    "Goldbach.theorem_1_zero_density_open_range_margin",
+    "Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion",
+    "Goldbach.proposition_3_critical_cutoff_and_obstruction"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

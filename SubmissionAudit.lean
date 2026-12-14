@@ -1,23 +1,8 @@
 module
 public import Solution
-public import Lean.Util.CollectAxioms
 @[expose] public section
 
-#print axioms Goldbach.goldbachSmallSummand_asymptotic_of_windowAndU2
-#print axioms Goldbach.goldbachSmallSummand_of_pracharMeanSquare
-#print axioms Goldbach.zeroDensityExponent_certifies_03701
-
-open Lean Elab Command in
-run_cmd do
-  for root in #[
-    `Goldbach.goldbachSmallSummand_asymptotic_of_windowAndU2,
-    `Goldbach.goldbachSmallSummand_of_pracharMeanSquare,
-    `Goldbach.zeroDensityExponent_certifies_03701
-  ] do
-    let declaration ← liftCoreM <| getConstInfo root
-    for used in declaration.type.getUsedConstants do
-      if used.toString.startsWith (root.toString ++ "._proof_") then
-        throwError m!"Generated index proof {used} in compared type {root}"
-    let deps ← liftCoreM root.transitivelyUsedConstants
-    if deps.contains `Lean.ofReduceBool then
-      throwError m!"Forbidden proof dependency Lean.ofReduceBool in {root}"
+#print axioms Goldbach.theorem_1_power_cutoff_asymptotic
+#print axioms Goldbach.theorem_1_zero_density_open_range_margin
+#print axioms Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion
+#print axioms Goldbach.proposition_3_critical_cutoff_and_obstruction

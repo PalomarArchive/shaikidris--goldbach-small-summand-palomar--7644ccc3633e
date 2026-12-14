@@ -2,28 +2,31 @@ version: v0.4
 project:
   name: >-
     Goldbach representations with a small prime summand in prescribed short
-    intervals: Theorem 1, Prachar GRH corollary, and 0.3701 zero-density
-    exponent certificate
+    intervals: unconditional power-cutoff Theorem 1, open-range zero-density
+    margin, logarithmic-cutoff Theorem 2 with Proposition C.1, and critical
+    threshold Proposition 3
   description: >-
-    Formalizes Theorem 1 (the main theorem), its Prachar mean-square corollary,
-    and the unconditional 0.3701 zero-density exponent certificate (Appendix D)
-    of the paper on Goldbach representations N = p + q with a small odd prime
-    summand p <= h = floor(X^eta) for even integers N in prescribed short
-    intervals I = (X, X + X^theta]. First, for every fixed 0 < theta <= 1 and
-    0 < eta < theta, under BackwardWindowMeanSquare theta eta and
-    ShortGowersU2Uniformity, we prove that the pair moment M(X; h) converges to
-    goldbachConst = prod_p (1 + 1/(p-1)^3), the exceptional even count
-    E(X; h) satisfies E(X; h) / X^theta -> 0, and the normalized L^2
-    discrepancy blockL2Sq X (X^theta) ((log X / K_h) * G(.; h) - singularSeries)
-    converges to 0. Second, under PracharMeanSquare and ShortGowersU2Uniformity,
-    for every 0 < theta <= 1 and 1 - theta < eta < theta, we discharge
-    BackwardWindowMeanSquare theta eta via unit-interval discretization,
-    two-dyadic covering, prime-power removal, and log-weight comparison. Third,
-    unconditionally at theta = 3/4 and u = 62991/100000 (certifying
-    eta = 3701/10000), we verify the global parameter inequalities, strict
-    positivity of zeroDensityMargin on [1/2, 97/100] x [1/50, 62991/200000],
-    and the high-strip power-selection bound by pure Lean kernel decide over
-    exact unreduced integer fractions (zero native_decide, zero Float).
+    Unconditional Lean 4 formalization of the main theorems of Idris Ali Shaik's
+    paper on Goldbach representations N = p + q with a small odd prime summand
+    p <= h for even integers N in prescribed short intervals I = (X, X + X^theta]
+    (Zenodo 10.5281/zenodo.24682554; updated draft goldbach-small-summand/DRAFT.md,
+    commit 8bf47d98). Four bundled theorems are verified with zero sorry and
+    standard axioms only: (1) Theorem 1 across all 2/3 < theta < 1 and
+    1/3 < eta < min(theta, 3/4) (pair moment convergence to goldbachConst,
+    vanishing exceptional fraction, and L^2 convergence to the singular series)
+    plus the approaching-limit 1/3 + eps(X) corollary; (2) the completely
+    non-GRH open-range eta > 37/100 zero-density exponent margin across both
+    large-length and small-length regimes via pure kernel decide over exact
+    unreduced integer fractions; (3) Theorem 2 on all 1/2 < theta <= 1 at
+    supercritical logarithmic cutoffs h/(log X * log log X) -> infty,
+    h <= (log X)^2, proving lower represented fraction >= theta/4 (giving
+    3/16 = 18.75% at theta = 3/4 and 1/4 = 25% at theta = 1) and
+    limsup M(X; h) <= 4*C/theta, together with Proposition C.1 (sharp
+    limsup M(X; h) <= C forces M(X; h) -> C and density one); and
+    (4) Proposition 3 covering subcritical vanishing, two-sided positive
+    represented and unrepresented fractions at h = floor(c * log X * log log X),
+    universal critical-cutoff miss and density-one necessity across 0 < theta <= 1,
+    and the adaptive <= C * log X small-summand composite-complement obstruction.
   authors:
     - name: Idris Ali Shaik
       orcid: 0009-0009-9699-9712
@@ -43,26 +46,28 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Theorem 1, the Prachar GRH corollary (1 - theta < eta < theta), and the
-      unconditional Appendix D zero-density exponent certificate at
-      theta = 3/4, eta = 0.3701 of Zenodo version 1.0 (manuscript source
-      commit 14c2ed70; revised draft 13b7cee5 in goldbach-small-summand).
-      The almost-every-start 2/15 corollary, Table 2 longer blocks, tiled
-      shorter-block corollary, logarithmic 3/16 and (27*theta - 10)/66 bounds,
-      modulo-105/15015 thresholds, 5/8 composite complements, polynomial
-      multiplicity, and mod-M shift matching are outside the Release 1
-      Comparator surface.
+      Formalizes Theorems 1, 2 (elementary theta/4 branch across 1/2 < theta <= 1),
+      Proposition C.1, Proposition 3, and the unconditional open-range eta > 37/100
+      zero-density exponent margin of Zenodo v1.0 and updated local draft
+      goldbach-small-summand/DRAFT.md (commit 8bf47d98d82795d993d5072adc6066e53eca9d4f,
+      SHA-256 a9b68389eeb77390039647c6e620f2c114f0b2b7c1fd2f44763c50a1723150bb).
+      Analytic prime-distribution inputs in Theorems 1, 2, Proposition C.1, and
+      the represented half of Proposition 3 are discharged via the verified
+      Dirichlet GRH dependency shaikidris/grh-compact-module@64fc79cabad3
+      (a Lean v4.35.0 module-system port of lsernau/grh-lean@72fead10, Apache-2.0).
+      The spectral Kuznetsov / Deshouillers-Iwaniec improvement of Theorem 2
+      above theta/4 (to (7*theta - 2)/16, i.e., 13/64 at theta = 3/4 and 5/16
+      at theta = 1) is intentionally deferred to a future v2 release.
 classification:
   arxiv: [math.NT]
   msc2020: ["11P32", "11N05", "11M26"]
 status:
   scope: >-
-    The three Release-1 declarations selected by comparator.json:
-    goldbachSmallSummand_asymptotic_of_windowAndU2 (Theorem 1 + L^2 asymptotic
-    from BackwardWindowMeanSquare and ShortGowersU2Uniformity),
-    goldbachSmallSummand_of_pracharMeanSquare (Prachar GRH corollary for
-    1 - theta < eta < theta), and zeroDensityExponent_certifies_03701
-    (unconditional 0.3701 zero-density certificate via pure kernel decide).
+    The four unconditional bundled declarations selected by comparator.json:
+    Goldbach.theorem_1_power_cutoff_asymptotic,
+    Goldbach.theorem_1_zero_density_open_range_margin,
+    Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion, and
+    Goldbach.proposition_3_critical_cutoff_and_obstruction.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -71,45 +76,47 @@ automation:
     - method: agent
       models: [Gemini]
       framework: Antigravity
-      tool_setup: Local Lean 4 formalization, builds, and axiom audits.
+      tool_setup: Local Lean 4 formalization, builds, and multi-kernel Comparator audits.
   notes: >-
     This repository (shaikidris/goldbach-small-summand-palomar) is the
-    authoritative substantive Lean 4 source for Release 1, rather than a thin
-    wrapper. AI-assisted Lean 4 formalization; the author takes responsibility
-    for the formalization and metadata. Challenge contains three deliberate
-    theorem holes and imports Mathlib only; Solution imports
-    PrimeNumberTheoremAnd.Consequences (pi_alt') for the prime-counting
-    asymptotic on oddPrimesUpTo h and relies only on Lean's three standard
-    axioms (propext, Classical.choice, Quot.sound), with zero native_decide and
-    zero Lean.ofReduceBool.
+    authoritative substantive Lean 4 source for the v1 unconditional release.
+    AI-assisted Lean 4 formalization; the author takes responsibility for the
+    formalization and metadata. Challenge.lean (280 lines, 15165
+    bytes) imports Mathlib only with four deliberate theorem sorrys and zero
+    definition holes (definition_names: []). Solution links mathlib4,
+    PrimeNumberTheoremAnd, and shaikidris/grh-compact-module@64fc79cabad3
+    (Lean v4.35.0 module port of lsernau/grh-lean@72fead10, Apache-2.0; original
+    proof by Levent Alpoge with Claude) and relies strictly on Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound), with zero
+    native_decide and zero Lean.ofReduceBool.
 review:
-  status: Mac build, snapshot audit, and Colima Linux aarch64 Comparator + 6-kernel paranoid check passed on bb084bb; hosted palomar-standard-v1 CI and independent human review pending.
+  status: Local macOS 4-kernel Comparator verification passed (Lean default, con-ron, leanchecker-paranoid, NanoDa); hosted Linux palomar-standard-v1 CI and independent human review pending.
   notes: >-
-    Strict Release-1 cone covering Theorem 1, Prachar GRH corollary, and the
-    unconditional 0.3701 zero-density certificate only. On bb084bb, macOS and
-    Colima Linux aarch64 (profile palomar, Lean 4.35.0) builds passed with 0
-    sorry in Solution, 0 native_decide, 0 Lean.ofReduceBool, and standard axioms
-    {propext, Classical.choice, Quot.sound} only; audit_palomar_snapshot.py
-    passed with 0 errors (Challenge.lean: 223 lines / 11,042 bytes, 3/3
-    renderable docstrings). Bundled lake comparator --config=comparator.json
-    --paranoid (--inadvisably-no-sandbox over cached Linux packages) passed Lean
-    paranoid, lean4lean (72,824 decls; certTree03701_valid 7.4s), nanoda,
-    con-leche (72,827 decls --verified), con-ron (72,827 decls --verified), and
-    Lean default kernel ("Your solution is okay!"). Sandboxed bwrap replay,
-    hosted renderer-guard.yml / full-rehearsal.yml on GitHub Actions, and
-    independent human statement-fidelity review remain pending author
-    authorization to create/push the private repository.
+    Strict 1,505-file proof cone linked against grh-compact-module@64fc79cabad3.
+    Local Lean v4.35.0 verification passed with zero sorry, standard axioms only
+    ([propext, Classical.choice, Quot.sound]), zero source_requirements issues,
+    and 4-kernel replay on the 5,055.0 MiB Solution export (SHA-256 f2c315dc5194...):
+    lake comparator (29m01s, 6.61 GiB RSS), con-ron --verified --jobs=1 (212,769
+    declarations accepted in 5m28s, 5.70 GiB RSS), leanchecker-paranoid (31m43s,
+    7.32 GiB RSS), and advisory nanoda_bin (9m49s, 7.16 GiB RSS); overall peak
+    RSS 7.32 GiB. Hosted Linux palomar-standard-v1 CI and independent human
+    review remain pending.
   reviewers: []
 fidelity:
   divergences: >-
-    The analytic backward-window mean-square input (A.2) and the short-interval
-    Gowers U^2 uniformity input are stated explicitly as
-    BackwardWindowMeanSquare and ShortGowersU2Uniformity in Root 1; Root 2
-    discharges BackwardWindowMeanSquare from the explicit Prachar dyadic
-    integral hypothesis PracharMeanSquare for 1 - theta < eta < theta. The
-    unconditional 0.3701 zero-density exponent certificate (Root 3) uses a
-    1,652-leaf binary bisection tree and 23 high-strip pieces verified by pure
-    Lean kernel decide over unreduced integer fractions (QFrac). Secondary
-    corollaries (2/15 almost-every-start, Table 2 longer blocks, logarithmic
-    3/16, modulo-105/15015 thresholds, 5/8 composite complements) are excluded
-    from Release 1.
+    Proof-method difference: the paper proves Theorem 1 unconditionally at
+    theta = 3/4, eta > 37/100 via zero-density estimates, whereas this v1
+    formalization discharges the analytic prime-window and short-interval prime
+    supply inputs via the verified Dirichlet GRH dependency
+    shaikidris/grh-compact-module@64fc79cabad3, yielding a strictly stronger
+    unconditional Theorem 1 throughout 2/3 < theta < 1 and
+    1/3 < eta < min(theta, 3/4) plus the approaching-limit 1/3 + eps(X)
+    corollary, while independently certifying the paper's full non-GRH
+    open-range eta > 37/100 zero-density exponent margin in
+    theorem_1_zero_density_open_range_margin. For Theorem 2, this v1 release
+    formalizes the elementary squared-divisor branch (proportion >= theta/4 and
+    limsup M(X; h) <= 4*C/theta across the wider range 1/2 < theta <= 1, giving
+    3/16 = 18.75% at theta = 3/4 matching Zenodo v1.0 and 1/4 = 25% at theta = 1)
+    together with Proposition C.1; the spectral Kuznetsov / Deshouillers-Iwaniec
+    strengthening to (7*theta - 2)/16 (13/64 at theta = 3/4, 5/16 at theta = 1)
+    is deferred to a future v2 release.
