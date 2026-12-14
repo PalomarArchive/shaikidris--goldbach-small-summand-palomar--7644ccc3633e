@@ -2,31 +2,71 @@ version: v0.4
 project:
   name: >-
     Goldbach representations with a small prime summand in prescribed short
-    intervals: unconditional power-cutoff Theorem 1, open-range zero-density
-    margin, logarithmic-cutoff Theorem 2 with Proposition C.1, and critical
-    threshold Proposition 3
+    intervals: power-cutoff Theorem 1, algebraic open-range zero-density margin,
+    elementary theta/4 branch of Theorem 2 with Proposition C.1, and critical
+    threshold Proposition 3 (v1)
   description: >-
-    Unconditional Lean 4 formalization of the main theorems of Idris Ali Shaik's
-    paper on Goldbach representations N = p + q with a small odd prime summand
-    p <= h for even integers N in prescribed short intervals I = (X, X + X^theta]
-    (Zenodo 10.5281/zenodo.24682554; updated draft goldbach-small-summand/DRAFT.md,
-    commit 8bf47d98). Four bundled theorems are verified with zero sorry and
-    standard axioms only: (1) Theorem 1 across all 2/3 < theta < 1 and
-    1/3 < eta < min(theta, 3/4) (pair moment convergence to goldbachConst,
-    vanishing exceptional fraction, and L^2 convergence to the singular series)
-    plus the approaching-limit 1/3 + eps(X) corollary; (2) the completely
-    non-GRH open-range eta > 37/100 zero-density exponent margin across both
-    large-length and small-length regimes via pure kernel decide over exact
-    unreduced integer fractions; (3) Theorem 2 on all 1/2 < theta <= 1 at
-    supercritical logarithmic cutoffs h/(log X * log log X) -> infty,
-    h <= (log X)^2, proving lower represented fraction >= theta/4 (giving
-    3/16 = 18.75% at theta = 3/4 and 1/4 = 25% at theta = 1) and
-    limsup M(X; h) <= 4*C/theta, together with Proposition C.1 (sharp
-    limsup M(X; h) <= C forces M(X; h) -> C and density one); and
-    (4) Proposition 3 covering subcritical vanishing, two-sided positive
-    represented and unrepresented fractions at h = floor(c * log X * log log X),
-    universal critical-cutoff miss and density-one necessity across 0 < theta <= 1,
-    and the adaptive <= C * log X small-summand composite-complement obstruction.
+    Formalizes four hypothesis-free Lean 4 declarations for Idris Ali Shaik's
+    manuscript on Goldbach representations N = p + q with a small odd prime
+    summand p <= h for even integers N in short intervals (X, X + Y]. In
+    Solution.lean, analytic prime-distribution inputs for Theorems 1 and 2,
+    Proposition C.1, and the represented half of Proposition 3 Clause 2 are
+    discharged via LFunction_eq_zero_re and riemannHypothesis in the Main
+    module of the pinned GRH module port (using only Lean's three standard
+    axioms); the spectral Kuznetsov / Deshouillers-Iwaniec upgrade of Theorem 2
+    above theta/4 to (7*theta - 2)/16 (13/64 at theta = 3/4, 5/16 at theta = 1)
+    is excluded from this v1 release.
+
+    Theorem 1 (theorem_1_power_cutoff_asymptotic) holds for all block exponents
+    2/3 < theta < 1 and open summand exponents 1/3 < eta < min(theta, 3/4): on
+    I = (X, X + X^theta] with h = floor(X^eta) as X -> infinity, the weighted
+    pair moment M(X, X^theta; h) tends to C = goldbachConst, the exceptional even
+    ratio E(X, X^theta; h)/X^theta tends to 0, and the block L^2 norm of the
+    normalized discrepancy (log X / K_h) G(n; h) - singularSeries(n) tends to 0
+    (where K_h = |oddPrimesUpTo h|). For each 2/3 < theta < 1, there exists
+    eps : R -> R (depending on theta) with eps(X) > 0 for all X and eps(X) -> 0
+    such that all three limits hold at h(X) = floor(X^(1/3 + eps(X))).
+
+    The algebraic zero-density margin (theorem_1_zero_density_open_range_margin)
+    is proved independently of GRH/RH by lifting a finite rational certificate
+    verified with kernel decide. It certifies only the real-algebraic exponent
+    inequality (A.4) at fixed d = 1/4 (theta = 3/4), not analytic zero-density
+    bounds for Dirichlet L-functions or a non-GRH proof of Theorem 1: for every
+    eta > 37/100 and z > 0, there exists u in (1 - eta, 63/100) with u + u/2 < 1
+    and u + 1/4 + 1/25 < 1 such that for all s in [1/2, 1), nu in [z, 63/200],
+    and reals n, m satisfying the four piecewise large-length (nu >= 1/50) and
+    small-length (z <= nu < 1/50) upper bounds in Challenge.lean, n + m < 2(1 - s).
+
+    Theorem 2 and Proposition C.1 (theorem_2_logarithmic_cutoff_and_density_one_criterion)
+    fix 1/2 < theta <= 1, h(X)/(log X * log log X) -> infinity with eventually
+    h(X) <= (log X)^2, and a threshold t(X) with eventually 0 <= t(X) and
+    t(X)/(K_{h(X)} / log X) -> 0. On E = evenBlock X (X^theta), the elementary
+    theta/4 branch gives liminf_{X -> infinity} |{N in E : G(N; h(X)) > t(X)}| / |E| >= theta/4
+    (3/16 = 18.75% at theta = 3/4, 1/4 = 25% at theta = 1) and
+    limsup_{X -> infinity} M(X, X^theta; h(X)) <= 4*C/theta. Under the same
+    hypotheses, Proposition C.1 shows that the criterion
+    limsup_{X -> infinity} M(X, X^theta; h(X)) <= C implies M(X, X^theta; h(X)) -> C,
+    |{N in E : G(N; h(X)) <= t(X)}| / |E| -> 0, and E(X, X^theta; h(X)) / |E| -> 0
+    (since goldbachPairMoment >= 0 for X > 0 secures coboundedness, boundedness
+    above of M is explicitly proved in Goldbach/TheoremTwoElementaryGRH.lean:771-780,
+    and Proposition C.1 independently excludes the unbounded case within the
+    bundled theorem).
+
+    Proposition 3 (proposition_3_critical_cutoff_and_obstruction) establishes five
+    clauses: on Y = X^(3/4), (1) h(X)/(log X * log log X) -> 0 implies the
+    represented even fraction tends to 0, and (2) for each c > 0 there exist
+    delta, eps > 0 such that eventually both the represented and unrepresented
+    even fractions at floor(c * log X * log log X) are at least delta and eps.
+    Across all 0 < theta <= 1, (3) for each A > 0 there exists eps > 0 such that
+    eventually, uniformly for x^theta <= y <= x and h <= A * log x * log log x,
+    at least an eps-fraction of even integers in (x, x + y] are unrepresented;
+    (4) for any family with eventually x^theta <= Y(x) <= x, vanishing exceptional
+    even fraction forces H(x)/(log x * log log x) -> infinity; and (5) for each
+    C >= 0 there exists eps > 0 such that eventually, uniformly for x^theta <= y <= x
+    and every per-block finite set P of at most C * log x positive odd integers
+    p <= floor((log x)^2) (p % 2 = 1), at least an eps-fraction of even integers
+    n in (x, x + y] have every n - p (p in P) composite with a proper divisor
+    2 <= d < n - p.
   authors:
     - name: Idris Ali Shaik
       orcid: 0009-0009-9699-9712
@@ -42,81 +82,150 @@ sources:
       - name: Idris Ali Shaik
         orcid: 0009-0009-9699-9712
     type: paper
-    id: https://doi.org/10.5281/zenodo.24682554
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Formalizes Theorems 1, 2 (elementary theta/4 branch across 1/2 < theta <= 1),
-      Proposition C.1, Proposition 3, and the unconditional open-range eta > 37/100
-      zero-density exponent margin of Zenodo v1.0 and updated local draft
-      goldbach-small-summand/DRAFT.md (commit 8bf47d98d82795d993d5072adc6066e53eca9d4f,
-      SHA-256 a9b68389eeb77390039647c6e620f2c114f0b2b7c1fd2f44763c50a1723150bb).
-      Analytic prime-distribution inputs in Theorems 1, 2, Proposition C.1, and
-      the represented half of Proposition 3 are discharged via the verified
-      Dirichlet GRH dependency shaikidris/grh-compact-module@64fc79cabad3
-      (a Lean v4.35.0 module-system port of lsernau/grh-lean@72fead10, Apache-2.0).
-      The spectral Kuznetsov / Deshouillers-Iwaniec improvement of Theorem 2
-      above theta/4 (to (7*theta - 2)/16, i.e., 13/64 at theta = 3/4 and 5/16
-      at theta = 1) is intentionally deferred to a future v2 release.
+      Formalizes Theorem 1 (extended to 2/3 < theta < 1 and 1/3 < eta < min(theta, 3/4)
+      with the existential 1/3 + eps(X) corollary), the purely algebraic open-range
+      eta > 37/100 zero-density exponent inequality (A.4) at d = 1/4, the elementary
+      theta/4 branch of Theorem 2 across 1/2 < theta <= 1, Proposition C.1, and
+      Proposition 3 (including Proposition C.4) of the strengthened 12 December 2026
+      manuscript (source revision 8bf47d98d82795d993d5072adc6066e53eca9d4f, SHA-256
+      a9b68389eeb77390039647c6e620f2c114f0b2b7c1fd2f44763c50a1723150bb). Excluded
+      from this v1 release: Theorem 2's spectral Kuznetsov / Deshouillers-Iwaniec
+      upgrade to (7*theta - 2)/16 (13/64 at theta = 3/4, 5/16 at theta = 1),
+      Corollary 2.1, the 2/15 < eta < 1 almost-every-block-start corollary, Table 1
+      cases theta = 5/8, 2/3 (and the 3/4 <= eta < 4/5 upper slice at theta = 4/5),
+      Table 2 longer-block non-GRH certificates, Appendix B eta >= 3/4, the N, N + 2 prescribed-displacements corollary, the unrestricted
+      mod-6 comparison, and the 5/8 composite-complement large-prime-factor proposition.
+  - title: >-
+      Goldbach representations with a summand at most X^(0.37+eps) for almost
+      all even integers in (X, X + X^(3/4)]
+    authors:
+      - name: Idris Ali Shaik
+        orcid: 0009-0009-9699-9712
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24746794
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Earlier deposited edition (Zenodo v1.1, 2 December 2026, superseding
+      Zenodo v1.0 at https://doi.org/10.5281/zenodo.24682554), containing
+      Theorem 1 at theta = 3/4, eta > 37/100, Theorem 2's elementary 3/16
+      proportion bound, and Proposition 3 prior to the 12 December extensions.
+related_formalizations:
+  - id: https://github.com/lsernau/grh-lean
+    relationship: builds-on
+    note: >-
+      Compact Lean 4 proof of the Riemann Hypothesis and Dirichlet GRH by
+      Levent Alpoge with Claude, pinned at
+      72fead102f663d5c7a407964a13dc0cf9d977207 (Apache-2.0), imported via the
+      Lean v4.35.0 module-system port
+      https://github.com/shaikidris/grh-compact-module pinned at
+      64fc79cabad35b89e913a49e1a8de11bb5ed5766 (794 modules; Statements.lean and
+      Main.lean theorem types preserved verbatim, renaming one colliding
+      internal definition nabla -> borelNabla for compatibility with
+      PrimeNumberTheoremAnd).
+  - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+    relationship: builds-on
+    note: >-
+      Pinned at 2c476fa6441c607096d93c8fc7ac0a227a655dae for prime-counting,
+      Mertens, contour-integration, and zeta-bound primitives.
 classification:
   arxiv: [math.NT]
   msc2020: ["11P32", "11N05", "11M26"]
 status:
   scope: >-
-    The four unconditional bundled declarations selected by comparator.json:
+    The four bundled v1 declarations selected by comparator.json:
     Goldbach.theorem_1_power_cutoff_asymptotic,
-    Goldbach.theorem_1_zero_density_open_range_margin,
-    Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion, and
-    Goldbach.proposition_3_critical_cutoff_and_obstruction.
+    Goldbach.theorem_1_zero_density_open_range_margin (algebraic exponent
+    inequality (A.4) at d = 1/4 only),
+    Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion (elementary
+    theta/4 branch and Proposition C.1), and
+    Goldbach.proposition_3_critical_cutoff_and_obstruction. Excluded from v1:
+    the spectral (7*theta - 2)/16 upgrade of Theorem 2 (deferred to v2) and the
+    secondary manuscript corollaries listed in fidelity.divergences.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
       models: [Gemini]
       framework: Antigravity
-      tool_setup: Local Lean 4 formalization, builds, and multi-kernel Comparator audits.
+      tool_setup: Local Lean 4 formalization, module-system porting, builds, and multi-kernel Comparator audits.
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Earlier Lean 4 proof development for the zero-density margin, logarithmic cutoff, and critical obstruction modules.
   notes: >-
-    This repository (shaikidris/goldbach-small-summand-palomar) is the
-    authoritative substantive Lean 4 source for the v1 unconditional release.
-    AI-assisted Lean 4 formalization; the author takes responsibility for the
-    formalization and metadata. Challenge.lean (280 lines, 15165
-    bytes) imports Mathlib only with four deliberate theorem sorrys and zero
-    definition holes (definition_names: []). Solution links mathlib4,
-    PrimeNumberTheoremAnd, and shaikidris/grh-compact-module@64fc79cabad3
-    (Lean v4.35.0 module port of lsernau/grh-lean@72fead10, Apache-2.0; original
-    proof by Levent Alpoge with Claude) and relies strictly on Lean's three
-    standard axioms (propext, Classical.choice, Quot.sound), with zero
-    native_decide and zero Lean.ofReduceBool.
+    AI-assisted Lean 4 formalization. The author takes responsibility for the
+    formalization and metadata. The authoritative substantive source is
+    shaikidris/goldbach-small-summand-palomar at the selected submission commit.
+    The proof modules match the staged v1 implementation at
+    cbd52065f9e443ba28b5aba564e045c328fe1ee9 (and the preceding pre-pin local
+    build recorded in LOCAL_VERIFICATION.md). Challenge.lean imports Mathlib
+    only and contains four deliberate theorem holes filled by Solution.lean
+    using Lean's three standard axioms (propext, Classical.choice, Quot.sound),
+    with zero native_decide and zero Lean.ofReduceBool.
 review:
-  status: Local macOS 4-kernel Comparator verification passed (Lean default, con-ron, leanchecker-paranoid, NanoDa); hosted Linux palomar-standard-v1 CI and independent human review pending.
+  status: Local proof verification recorded in LOCAL_VERIFICATION.md.
   notes: >-
-    Strict 1,505-file proof cone linked against grh-compact-module@64fc79cabad3.
-    Local Lean v4.35.0 verification passed with zero sorry, standard axioms only
-    ([propext, Classical.choice, Quot.sound]), zero source_requirements issues,
-    and 4-kernel replay on the 5,055.0 MiB Solution export (SHA-256 f2c315dc5194...):
-    lake comparator (29m01s, 6.61 GiB RSS), con-ron --verified --jobs=1 (212,769
-    declarations accepted in 5m28s, 5.70 GiB RSS), leanchecker-paranoid (31m43s,
-    7.32 GiB RSS), and advisory nanoda_bin (9m49s, 7.16 GiB RSS); overall peak
-    RSS 7.32 GiB. Hosted Linux palomar-standard-v1 CI and independent human
-    review remain pending.
+    The local proof build preceding cbd52065f9e443ba28b5aba564e045c328fe1ee9
+    (identical Lean proof modules, using a local path dependency for
+    grh-compact-module@64fc79cabad35b89e913a49e1a8de11bb5ed5766 and reused
+    compatible .olean caches before pinning the Git URL in lakefile.toml and
+    lake-manifest.json, as recorded in LOCAL_VERIFICATION.md) passed Comparator,
+    Con-Ron, leanchecker-paranoid, and advisory NanoDa replay for all four
+    selected declarations. No independent human reviewers are recorded.
   reviewers: []
 fidelity:
   divergences: >-
-    Proof-method difference: the paper proves Theorem 1 unconditionally at
-    theta = 3/4, eta > 37/100 via zero-density estimates, whereas this v1
-    formalization discharges the analytic prime-window and short-interval prime
-    supply inputs via the verified Dirichlet GRH dependency
-    shaikidris/grh-compact-module@64fc79cabad3, yielding a strictly stronger
-    unconditional Theorem 1 throughout 2/3 < theta < 1 and
-    1/3 < eta < min(theta, 3/4) plus the approaching-limit 1/3 + eps(X)
-    corollary, while independently certifying the paper's full non-GRH
-    open-range eta > 37/100 zero-density exponent margin in
-    theorem_1_zero_density_open_range_margin. For Theorem 2, this v1 release
-    formalizes the elementary squared-divisor branch (proportion >= theta/4 and
-    limsup M(X; h) <= 4*C/theta across the wider range 1/2 < theta <= 1, giving
-    3/16 = 18.75% at theta = 3/4 matching Zenodo v1.0 and 1/4 = 25% at theta = 1)
-    together with Proposition C.1; the spectral Kuznetsov / Deshouillers-Iwaniec
-    strengthening to (7*theta - 2)/16 (13/64 at theta = 3/4, 5/16 at theta = 1)
-    is deferred to a future v2 release.
+    Proof-method divergence: the manuscript proves Theorems 1-2, Proposition C.1,
+    and Proposition 3 unconditionally using zero-density estimates, Perelli-Pintz-Salerno
+    and Chen-Gupta-Li short-interval prime counts, and Kloosterman/spectral bounds.
+    In Solution.lean, LFunction_eq_zero_re (Dirichlet GRH) in the Main module of
+    the pinned GRH port discharges both backward-window mean-square prime counting
+    and short von Mangoldt U^2 uniformity (mangoldtModelU2Uniformity_grh) in
+    Theorem 1, as well as short-interval progression counts in Theorem 2 and
+    Proposition C.1; riemannHypothesis in module Main discharges the represented
+    half of Proposition 3 Clause 2 (because Proposition 3 is bundled into one
+    declaration, the entire Lean constant proposition_3_critical_cutoff_and_obstruction
+    depends on riemannHypothesis in the constant graph, while Clauses 1, 3, 4,
+    and 5 have non-RH/GRH subproofs).
+    Theorem 1 range and corollary differences: Challenge.lean covers 2/3 < theta < 1
+    and 1/3 < eta < min(theta, 3/4), strictly strengthening the manuscript's
+    non-GRH Theorem 1 (theta = 3/4, 37/100 < eta < 3/4) while excluding Table 1
+    cases theta = 5/8, 2/3 (and the 3/4 <= eta < 4/5 upper slice at theta = 4/5),
+    Appendix B's 3/4 <= eta < 1, and the manuscript's GRH corollary range
+    1 - theta < eta < theta (0 < theta <= 1). The existential
+    1/3 + eps(X) corollary does not assert monotonicity eps(X) decreasing to 0,
+    and the representation-count limit is stated in block L^2 norm without
+    deducing the pointwise almost-everywhere relative asymptotic.
+    Algebraic-only scope of theorem_1_zero_density_open_range_margin: proved
+    without GRH/RH by lifting a kernel-decide finite rational certificate, this
+    declaration certifies only the real-arithmetic exponent inequality (A.4) at
+    fixed d = 1/4 (theta = 3/4), not analytic zero-density estimates for Dirichlet
+    L-functions or Table 1/Table 2 exponents at theta != 3/4.
+    Theorem 2 and Proposition C.1 differences: this v1 release formalizes the
+    elementary squared-divisor branch (liminf >= theta/4 and limsup M <= 4*C/theta)
+    widened from the manuscript's 17/30 < theta <= 1 to 1/2 < theta <= 1 (giving
+    3/16 = 18.75% at theta = 3/4 and 1/4 = 25% at theta = 1), deferring the
+    spectral Kuznetsov / Deshouillers-Iwaniec upgrade to (7*theta - 2)/16 (13/64
+    at theta = 3/4, 5/16 at theta = 1) to a future v2 release. Proposition C.1
+    generalizes the manuscript's H = floor(L^2) criterion to all supercritical
+    h(X) <= (log X)^2 with threshold t(X) = o(K_{h(X)} / log X), concluding
+    M -> C, vanishing G <= t(X) fraction, and E / |I_e| -> 0. In Mathlib on R,
+    limsup M <= 4*C/theta does not syntactically include IsBoundedUnder (<=);
+    however, goldbachPairMoment >= 0 for X > 0 secures IsCoboundedUnder (<=),
+    boundedness above of M is explicitly proved at
+    Goldbach/TheoremTwoElementaryGRH.lean:771-780 (hM_bdd), and Proposition C.1
+    independently excludes the unbounded case within the bundled declaration.
+    Proposition 3 differences: Clause 1 states vanishing to 0 without the finer
+    (2 + o(1)) mu_h asymptotic or G = 1 count; Clause 5 formalizes Proposition C.4
+    for per-block sets P of positive odd integers <= floor((log x)^2).
+    Other excluded manuscript results: Corollary 2.1 (fixed positive thresholds
+    mu/200, mu/2, mu), the 2/15 < eta < 1 almost-every-block-start corollary,
+    Table 2 longer-block non-GRH certificates, the N, N + 2 prescribed-displacements
+    corollary, the unrestricted mod-6 comparison, and the 5/8 composite-complement
+    large-prime-factor proposition.

@@ -1,10 +1,15 @@
-# Local Verification Record (Goldbach Small-Summand Unconditional v1)
+# Local Verification Record (Goldbach Small-Summand v1)
+
+These measurements describe the local proof build preceding the verified v1
+implementation at `cbd52065f9e443ba28b5aba564e045c328fe1ee9`. The export
+digests below belong to that build. Each revised snapshot has its own
+verification evidence.
 
 - **Date:** 2026-12-14 (macOS `arm64-apple-darwin24.6.0`, `24 GiB` RAM, Lean `v4.35.0` commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`).
 - **Build:** `lake build Challenge Goldbach.V1BundleGRH Solution SubmissionAudit` (`11,424` jobs, `EXIT=0`, `0` `sorry` in `Solution` and proof modules).
 - **Axioms (`SubmissionAudit.lean`):** All four selected theorems depend strictly on `[propext, Classical.choice, Quot.sound]`; `0` `Lean.ofReduceBool`; `0` `native_decide`.
 - **Palomar source check (`PalomarSubmission@e54accd4` `source_requirements`):** `1,505` local `.lean` files + `794` GRH `.lean` files, `0` issues.
-- **Note on local offline pin & cache reuse:** Local verification ran against the identical `grh-compact-module` tree at `64fc79cabad35b89e913a49e1a8de11bb5ed5766` via a local path entry (and reused compatible prebuilt `.olean` caches under the shared local build workspace) before finalizing the `GoldbachSmallSummand` package name and pinning `lakefile.toml` and `lake-manifest.json` to `https://github.com/shaikidris/grh-compact-module.git@64fc79cabad35b89e913a49e1a8de11bb5ed5766`. Hosted Linux `palomar-standard-v1` rehearsal will re-verify cleanly from scratch over the pinned Git remote.
+- The local build used a path dependency for `grh-compact-module` at `64fc79cabad35b89e913a49e1a8de11bb5ed5766` (and reused compatible prebuilt `.olean` caches in the local build workspace) before pinning `lakefile.toml` and `lake-manifest.json` to `https://github.com/shaikidris/grh-compact-module.git@64fc79cabad35b89e913a49e1a8de11bb5ed5766`.
 
 | Stage | Exit | Export Size | Export SHA-256 | Wall Time | Peak RSS |
 | --- | --- | --- | --- | --- | --- |

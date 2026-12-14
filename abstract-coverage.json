@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "metadata_path": "formalization.yaml",
+  "comparator_path": "comparator.json",
+  "review": {
+    "method": "manual-semantic-review",
+    "reviewer": "Antigravity (Gemini), independent AI reader",
+    "independent": true,
+    "decision": "pass",
+    "definitions": [],
+    "rationale": "Independent advisory comparison of all four bundled Goldbach v1 declarations, all 22 custom definitions (including 8 explicitly labeled legacy shared definitions), proof-route disclosures, boundedness evidence for R-valued limsup, and boundary stress-tests against the public accounts for this snapshot."
+  },
+  "input_sha256": {
+    "metadata": "8156ed2811458cc982388c64ae2a7017ce11b909d0c0d212bdd0f2aa13b44f9d",
+    "comparator": "424f193d069b069f74995815de2c7d07f9b4551dd947bd54a6ed458e46be7ce4",
+    "challenge": "4e63c683b1a2829195fc6ac055d550a7ea24132bcbabbbf66733542fa77fe7c4",
+    "solution": "637898650827cdaf54dbb29cc561a34c54833ec100ac1ff0faad75619962ab74",
+    "README.md": "baf1a1cb14f2c69cd94c9fec92e4c730477a6446f4cb96b1b5758bbca4501ac5",
+    "LOCAL_VERIFICATION.md": "324ab82a1c23ecba7ea6f71442b0247b5ddbd7a3e851538f7d428f2cf807b448",
+    "SOURCE_PROVENANCE.md": "95bc598c8b56b7351a13e5c18eece5581bfa6e49c2e7d5abd7fd59a96a093744",
+    "lake-manifest.json": "451389839e9e5b77dfead46b0f5630797b97db1fd0e88f180102701dd28acf38",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "943c7e934a64ef11044246dbd330b1d57b72cb00cbdfc418d8bcdcaa8d87c39c"
+  },
+  "docstring_quotes": {
+    "Goldbach.theorem_1_power_cutoff_asymptotic": "all open-range summand exponents `1/3 < \u03b7 < min(\u03b8, 3/4)`",
+    "Goldbach.theorem_1_zero_density_open_range_margin": "Purely real-algebraic exponent inequality `(A.4)` for fixed `d = 1/4` (`\u03b8 = 3/4`)",
+    "Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion": "`\u03b8/4 \u2264 liminf_{X \u2192 \u221e} |{N \u2208 E : t(X) < G(N; h(X))}| / |E|`",
+    "Goldbach.proposition_3_critical_cutoff_and_obstruction": "every finite set `P : Finset \u2115` chosen once for the block `(x, x + y]`"
+  },
+  "families": [
+    {
+      "id": "power-cutoff-asymptotic",
+      "theorems": [
+        "Goldbach.theorem_1_power_cutoff_asymptotic"
+      ],
+      "account": "Power-cutoff pair-moment convergence to goldbachConst, vanishing exceptional fraction E / X^theta, and block L^2 convergence of (log X / K_h) G(n; h) - singularSeries(n) across 2/3 < theta < 1 and 1/3 < eta < min(theta, 3/4), plus the existential 1/3 + eps(X) approaching-limit corollary.",
+      "boundary_test": "At theta = 2/3 or eta = 1/3 the backward-window error X/(Y h) fails to vanish; reading eps(X) universally rather than existentially (e.g. eps(X) = 1/(log X)^2) is unproved.",
+      "abstract_quotes": [
+        "2/3 < theta < 1 and open summand exponents 1/3 < eta < min(theta, 3/4)",
+        "there exists eps : R -> R (depending on theta) with eps(X) > 0 for all X and eps(X) -> 0"
+      ],
+      "readme_quotes": [
+        "all block exponents $2/3 < \\theta < 1$ and open summand exponents $1/3 < \\eta < \\min(\\theta, 3/4)$",
+        "there exists a function $\\varepsilon : \\mathbb{R} \\to \\mathbb{R}$ (depending on $\\theta$)"
+      ]
+    },
+    {
+      "id": "algebraic-zero-density-margin",
+      "theorems": [
+        "Goldbach.theorem_1_zero_density_open_range_margin"
+      ],
+      "account": "Non-GRH real-algebraic exponent inequality (A.4) at fixed d = 1/4 (theta = 3/4) for eta > 37/100 and z > 0 across all s in [1/2, 1), nu in [z, 63/200], and n, m satisfying the four piecewise large-length and small-length upper bounds.",
+      "boundary_test": "At eta = 37/100 (u = 63/100), (s, nu) = (7/10, 7/40) achieves equality n + m = 2(1 - s); omitting any upper-bound hypothesis on n, m allows n = m = 100 to falsify n + m < 2(1 - s).",
+      "abstract_quotes": [
+        "certifies only the real-algebraic exponent inequality (A.4) at fixed d = 1/4 (theta = 3/4)",
+        "for all s in [1/2, 1), nu in [z, 63/200], and reals n, m satisfying the four piecewise"
+      ],
+      "readme_quotes": [
+        "certifies **only the purely real-algebraic exponent inequality `(A.4)`**",
+        "satisfying the four piecewise upper bounds"
+      ]
+    },
+    {
+      "id": "logarithmic-cutoff-density-one",
+      "theorems": [
+        "Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion"
+      ],
+      "account": "Elementary theta/4 branch of Theorem 2 across 1/2 < theta <= 1 (liminf >= theta/4 for G(N; h(X)) > t(X) and limsup M <= 4*C/theta) together with Proposition C.1 (limsup M <= C implies M -> C, vanishing G <= t(X) fraction, and vanishing exceptional fraction); spectral (7*theta - 2)/16 upgrade excluded from v1.",
+      "boundary_test": "Deleting h(X) <= (log X)^2 lets shift errors blow up; deleting 0 <= t(X) trivializes t(X) < G; for R-valued limsup, M >= 0 secures coboundedness, boundedness above is proved at Goldbach/TheoremTwoElementaryGRH.lean:771-780, and Proposition C.1 independently rules out unbounded M.",
+      "abstract_quotes": [
+        "liminf_{X -> infinity} |{N in E : G(N; h(X)) > t(X)}| / |E| >= theta/4",
+        "the criterion limsup_{X -> infinity} M(X, X^theta; h(X)) <= C implies",
+        "Goldbach/TheoremTwoElementaryGRH.lean:771-780"
+      ],
+      "readme_quotes": [
+        "\\liminf_{X \\to \\infty} \\frac{|\\{N \\in E : G(N; h(X)) > t(X)\\}|}{|E|} \\ge \\frac{\\theta}{4}",
+        "the criterion $\\limsup_{X \\to \\infty} M(X, X^\\theta; h(X)) \\le C$ implies",
+        "Goldbach/TheoremTwoElementaryGRH.lean:771\u2013780"
+      ]
+    },
+    {
+      "id": "critical-cutoff-obstruction",
+      "theorems": [
+        "Goldbach.proposition_3_critical_cutoff_and_obstruction"
+      ],
+      "account": "Five clauses: subcritical vanishing and two-sided critical positive fractions on Y = X^(3/4); across 0 < theta <= 1, universal critical-cutoff miss, density-one necessity for eventually x^theta <= Y(x) <= x, and per-block composite-complement obstruction for <= C log x positive odd integers p <= floor((log x)^2).",
+      "boundary_test": "Without x^theta <= Y(x) <= x, Y(x) = 0 gives empty evenBlock and 0/0 = 0 -> 0 even for H = 0; omitting p <= floor((log x)^2) allows p >= n causing Nat.sub underflow and breaking small-radius congruence control; without eventually in x, small x = 4 fails.",
+      "abstract_quotes": [
+        "on Y = X^(3/4), (1) h(X)/(log X * log log X) -> 0",
+        "eventually x^theta <= Y(x) <= x",
+        "every per-block finite set P of at most C * log x positive odd integers p <= floor((log x)^2) (p % 2 = 1)"
+      ],
+      "readme_quotes": [
+        "Subcritical vanishing on $Y = X^{3/4}$",
+        "eventually $x^\\theta \\le Y(x) \\le x$",
+        "chosen once for the block $(x, x + y]$ with $|P| \\le C \\log x$ and every $p \\in P$ a positive odd integer satisfying $p \\le \\lfloor (\\log x)^2 \\rfloor$"
+      ]
+    }
+  ]
+}
